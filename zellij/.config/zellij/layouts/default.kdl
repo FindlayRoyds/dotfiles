@@ -1,0 +1,10 @@
+// Zellij's built-in default layout, copied here so default.swap.kdl next to it is used
+layout {
+    pane size=1 borderless=true {
+        plugin location="tab-bar"
+    }
+    pane
+    pane size=1 borderless=true {
+        plugin location="status-bar"
+    }
+}
