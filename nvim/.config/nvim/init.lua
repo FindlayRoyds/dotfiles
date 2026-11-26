@@ -430,15 +430,16 @@ vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter", "CursorHold" }, {
     end,
 })
 
--- Highlight line and line number of active window
+-- Highlight line and line number of active window (only while the terminal
+-- pane has focus, e.g. not when another zellij pane is focused)
 local cursorline_group = vim.api.nvim_create_augroup("CursorLineControl", { clear = true })
-vim.api.nvim_create_autocmd({ "WinEnter", "BufEnter" }, {
+vim.api.nvim_create_autocmd({ "WinEnter", "BufEnter", "FocusGained" }, {
     group = cursorline_group,
     callback = function()
         vim.opt_local.cursorline = true
     end,
 })
-vim.api.nvim_create_autocmd({ "WinLeave" }, {
+vim.api.nvim_create_autocmd({ "WinLeave", "FocusLost" }, {
     group = cursorline_group,
     callback = function()
         vim.opt_local.cursorline = false
