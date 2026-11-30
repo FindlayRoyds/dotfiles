@@ -28,10 +28,4 @@ layout {
             pane name="8"
         }
     }
-    // Same large floating pane as default.swap.kdl
-    swap_floating_layout name="popup" {
-        floating_panes max_panes=1 {
-            pane { x "1%"; y "6%"; width "98%"; height "93%"; }
-        }
-    }
 }
