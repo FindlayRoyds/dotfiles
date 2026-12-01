@@ -151,6 +151,7 @@ vim.pack.add({
 })
 
 vim.cmd.colorscheme("default") -- Built-in theme, near-black background
+vim.api.nvim_set_hl(0, "Normal", { fg = "NvimLightGrey2", bg = "#000000" }) -- Pure black to match zellij
 
 require("auto-session").setup({
     suppressed_dirs = { "~/", "~/Projects", "~/Downloads", "/" },
