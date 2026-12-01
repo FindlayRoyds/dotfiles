@@ -9,11 +9,13 @@ keybinds preset="default" {
         }
     }
     session {
-        // Floating would also unhide the floating panes, so open it in its own tab
+        // Floating would also unhide the floating panes, so open it in place of the
+        // focused pane instead. (Not in a new tab: the tab closes after you switch
+        // away, so the session remembers a tab that no longer exists and is blank
+        // when you return to it.)
         bind "w" {
-            NewTab {
-                name "sessions"
-                layout "session-manager"
+            LaunchOrFocusPlugin "session-manager" {
+                in_place true
             };
             SwitchToMode "Normal"
         }
