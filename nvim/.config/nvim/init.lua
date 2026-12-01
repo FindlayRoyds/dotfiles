@@ -90,9 +90,6 @@ end)
 vim.keymap.set("n", "<leader>pp", function()
     Snacks.picker()
 end)
-vim.keymap.set("n", "<leader>po", function()
-    Snacks.picker.zoxide()
-end)
 vim.keymap.set("n", "<leader>pg", function()
     Snacks.picker.grep()
 end)
@@ -207,52 +204,6 @@ require("gitsigns").setup()
 require("snacks").setup({
     picker = {
         formatters = { file = { filename_first = true } },
-        sources = {
-            zoxide = {
-                transform = function(item)
-                    if item.file == vim.uv.cwd() then
-                        return false
-                    end
-                    return item
-                end,
-                layout = {
-                    preview = false,
-                    preset = "select",
-                    layout = {
-                        backdrop = 60,
-                        height = 0.75,
-                        width = 0.4,
-                    },
-                },
-                format = function(item)
-                    local path = item.file or item.text
-                    local dir_name = vim.fn.fnamemodify(path, ":t")
-                    -- Get the parent directory and shorten home to '~'
-                    local parent_path = vim.fn.fnamemodify(path, ":~:h")
-
-                    -- Handle edge case for root directory
-                    if dir_name == "" then
-                        dir_name = parent_path
-                        parent_path = ""
-                    end
-
-                    return {
-                        { "󰉋 ", "Directory" }, -- Folder icon
-                        { dir_name, "Directory" }, -- Highlighted directory name
-                        { "  " }, -- Spacing
-                        { parent_path, "SnacksPickerDir" }, -- Parent path only (without the dir itself)
-                    }
-                end,
-                -- Override the default confirm action so it doesn't open the file picker
-                confirm = function(picker, item)
-                    picker:close()
-                    if item and item.file then
-                        vim.api.nvim_set_current_dir(item.file)
-                        vim.fn.jobstart({ "zoxide", "add", item.file })
-                    end
-                end,
-            },
-        },
     },
     notifier = { timeout = 5000 },
     scroll = {},
