@@ -506,7 +506,7 @@ web_client {
 // default is true
 // mode_hints_when_bars_hidden false
 pane_frame_style "titles"
-pane_frames false
+pane_frames true
 scrollback_editor "zellij-scrollback-editor"
 mouse_mode false
 terminal {
@@ -522,3 +522,7 @@ attention {
     }
 }
 show_startup_tips false
+on_quit "detach"
+serialize_pane_viewport true
+scrollback_lines_to_serialize 1000
+session_indicator true
