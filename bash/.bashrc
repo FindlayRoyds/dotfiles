@@ -1,3 +1,9 @@
+# Homebrew on PATH for all bash shells, including non-interactive ones (e.g. agent tool shells)
+for _brew in /opt/homebrew/bin/brew /usr/local/bin/brew /home/linuxbrew/.linuxbrew/bin/brew; do
+    [ -x "$_brew" ] && eval "$("$_brew" shellenv)" && break
+done
+unset _brew
+
 # If not running interactively, don't do anything
 case $- in
     *i*) ;;
